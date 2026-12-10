@@ -1,22 +1,25 @@
 #include <raylib.h>
-
-constexpr Color BG { 28, 27, 25, 255 };
-constexpr Color CORAL { 224, 128, 96, 255 };
-constexpr int WIDTH = 900;
-constexpr int HEIGHT = 600;
-constexpr int MAX_WAVES = 50;
-constexpr int WAVE_SPEED = 50;
-constexpr float OBJ_SPEED = 0.6f;
-constexpr int WAVE_FREQ = 4;
+#include "simulation/simulation.hpp"
 
 int main(void){
-	InitWindow(WIDTH, HEIGHT, "Doppler Effect Simulator");
+	constexpr int width = 900;
+	constexpr int height = 600;
+	constexpr Color emberBg{28, 27, 25, 255};
+
+	InitWindow(width, height, "Doppler Sim");
 	SetTargetFPS(60);
 
+	Simulation sim({width / 2.0f, height / 2.0f});
+
 	while(!WindowShouldClose()){
+		sim.update(GetFrameTime());
+
 		BeginDrawing();
-		ClearBackground(BG);
+		ClearBackground(emberBg);
+		sim.draw();
 		EndDrawing();
 	}
+
+	CloseWindow();
 	return 0;
 }
