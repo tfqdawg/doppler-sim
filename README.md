@@ -1,15 +1,10 @@
 # <p align="center"> **Doppler Effect Simulator** </p>
 
 ### My setup.
-1. NixOS 25.06.
-2. Neovim v0.12.3 (via Nixvim).
-2. [Nix Shell via `flake.nix`.](./flake.nix)
+1. NixOS (Flakes + Home-manager)
+2. Neovim (via Nixvim).
+2. [Nix Shell](./shell.nix)
 
-### Compile using `gcc`.
-```
-gcc -Wall -Wextra -o doppler doppler.c -lraylib
-```
-
-### To do.
-
-- [ ] CMake.
+#### To Do(s).
+- [ ] automate header dependency in make
+- [ ] change implementation to C++
