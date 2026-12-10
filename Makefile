@@ -1,10 +1,10 @@
-CC=gcc
+CC=g++
 CFLAGS=-Wall -Wextra -O2
 LDFLAGS=-lraylib
 
 SRC=src
 OBJ=obj
-LIB_SRC = $(wildcard $(SRC)/*.cpp)
+LIB_SRC = $(wildcard $(SRC)/*/*.cpp)
 LIB_OBJ = $(patsubst $(SRC)/%.cpp, $(OBJ)/%.o, $(LIB_SRC))
 
 a: main
