@@ -4,22 +4,22 @@ LDFLAGS=-lraylib
 
 SRC=src
 OBJ=obj
-LIB_SRC = $(wildcard $(SRC)/*.c)
-LIB_OBJ = $(patsubst $(SRC)/%.c, $(OBJ)/%.o, $(LIB_SRC))
+LIB_SRC = $(wildcard $(SRC)/*.cpp)
+LIB_OBJ = $(patsubst $(SRC)/%.cpp, $(OBJ)/%.o, $(LIB_SRC))
 
-all: main
+a: main
 
 main: $(OBJ)/main.o $(LIB_OBJ)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
 
-$(OBJ)/%.o: $(SRC)/%.c
+$(OBJ)/%.o: $(SRC)/%.cpp
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $< -c -o $@
 
-run: main
+r: main
 	@./main *.o
 
-clean:
+c:
 	@rm -rf main $(OBJ)
 
-.PHONY: all run clean
+.PHONY: a r c
